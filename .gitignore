@@ -1,0 +1,43 @@
+build
+mx.scratch
+!.settings
+
+# and some extras from chatgpt
+# Build artifacts
+build/
+Debug/
+Release/
+out/
+
+# Compiled binaries
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.obj
+*.a
+*.su
+*.d
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CMakeUserPresets.json
+
+# IDE metadata and caches
+.settings/
+.mxproject
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.bak
+*.tmp
+*.log
