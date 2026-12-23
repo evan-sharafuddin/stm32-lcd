@@ -99,9 +99,9 @@ int main(void)
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   // need to explicitly start the PWM
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
+  // HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
   // Set the DC to zero
-  TIM2->CCR1 = 0;
+  // TIM2->CCR1 = 0;
   HAL_GPIO_WritePin(Skibidi_GPIO_Port, Skibidi_Pin, GPIO_PIN_RESET);
   /* USER CODE END 2 */
 
@@ -125,18 +125,18 @@ int main(void)
   while (1)
   {
     
-    for ( int i = 0; i <= 255; ++i ) {
-      TIM2->CCR1 = i;
-      HAL_Delay(delay_time);
-    }
-    BSP_LED_Toggle(LED2);
-    HAL_GPIO_TogglePin(Skibidi_GPIO_Port, Skibidi_Pin);
-    for ( int i = 255; i >=0; --i ) {
-      TIM2->CCR1 = i;
-      HAL_Delay(delay_time);
-    }
-    BSP_LED_Toggle(LED2);
-    HAL_GPIO_TogglePin(Skibidi_GPIO_Port, Skibidi_Pin);
+    // for ( int i = 0; i <= 255; ++i ) {
+    //   TIM2->CCR1 = i;
+    //   HAL_Delay(delay_time);
+    // }
+    // BSP_LED_Toggle(LED2);
+    // HAL_GPIO_TogglePin(Skibidi_GPIO_Port, Skibidi_Pin);
+    // for ( int i = 255; i >=0; --i ) {
+    //   TIM2->CCR1 = i;
+    //   HAL_Delay(delay_time);
+    // }
+    // BSP_LED_Toggle(LED2);
+    // HAL_GPIO_TogglePin(Skibidi_GPIO_Port, Skibidi_Pin);
     // /* -- Sample board code for User push-button in interrupt mode ---- */
     // if (BspButtonState == BUTTON_PRESSED)
     // {
