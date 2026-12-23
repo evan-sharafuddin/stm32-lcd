@@ -2,12 +2,12 @@
 #include "stm32f4xx.h"
 #include "stm32f4xx_hal.h"
 
-bool RED_LCD_INIT( Ctrl_Type ctrl_type ) {
+// bool RED_LCD_INIT( Ctrl_Type ctrl_type ) {
 
-    // set PA8-11 to be all no pull-up, pull-down
-    GPIOA->PUPDR &= ~(0xFF << 16);
+//     // set PA8-11 to be all no pull-up, pull-down
+//     GPIOA->PUPDR &= ~(0xFF << 16);
 
-}
+// }
 
 // bool Is_Busy() {
 
@@ -54,25 +54,25 @@ void Send_Command( uint8_t cmd, uint32_t delay ) {
     // 
     // Set RS, R/W
     GPIOA->BSRR |= ( PB( cmd, M_RS, S_RS ) | PB( cmd, M_RW, S_RW ) ) << GPIO_OFFSET << SET_OFFSET;
-    Delay_US( delay );
+    DelayUS( delay );
     // Set E
-    GPIOA->BSRR |= ( PB( cmd, M_E, S_E ) ) << GPIO_OFFSET << SET_OFFSET;
-    Delay_US( delay );
+    GPIOA->BSRR |= 1U << S_E << GPIO_OFFSET << SET_OFFSET;
+    DelayUS( delay );
     // Set data bits (DB7:DB4)
     GPIOA->BSRR |= ( PB( cmd, M_DB7, S_DB )) << GPIO_OFFSET << SET_OFFSET;
-    Delay_US( delay );
+    DelayUS( delay );
     // Reset E
-    GPIOA->BSRR |=  ~( 1 << S_E ) << GPIO_OFFSET;
-    Delay_US( delay );
+    GPIOA->BSRR |=  ~( 1U << S_E ) << GPIO_OFFSET;
+    DelayUS( delay );
     // Set E 
-    GPIOA->BSRR |= ( PB( cmd, M_E, S_E ) ) << GPIO_OFFSET << SET_OFFSET;
-    Delay_US( delay );
+    GPIOA->BSRR |= 1U << S_E << GPIO_OFFSET << SET_OFFSET;
+    DelayUS( delay );
     // Set data bits (DB3:DB0)
     GPIOA->BSRR |= ( PB( cmd, M_DB3, S_DB )) << GPIO_OFFSET << SET_OFFSET;
-    Delay_US( delay );
+    DelayUS( delay );
     // Reset E
     GPIOA->BSRR |=  ~( 1 << S_E ) << GPIO_OFFSET;
-    Delay_US( delay );
+    DelayUS( delay );
 
 }
 
@@ -90,7 +90,7 @@ void Set_Write() {
 }
 
 // https://community.st.com/stm32-mcus-products-25/stm32g030-microsecond-delay-125293
-static void DelayUS(uint32_t us) {
+void DelayUS(uint32_t us) {
     // TIM2 must be 16 MHz or this will not work
     uint32_t start = TIM2->CNT;
     uint32_t duration = us * 16;
