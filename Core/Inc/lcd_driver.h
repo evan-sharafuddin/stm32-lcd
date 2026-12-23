@@ -28,7 +28,7 @@ bool Is_Busy();
 void Set_Read();
 void Set_Write();
 
-void Send_Command( uint8_t );
+void Send_Command( uint8_t, uint32_t );
 
-static void DelayUS(uint32_t us);
+static void DelayUS(uint32_t );
 
