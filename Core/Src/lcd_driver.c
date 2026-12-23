@@ -2,6 +2,14 @@
 #include "stm32f4xx.h"
 #include "stm32f4xx_hal.h"
 
+// define commands
+#define CMD_CLEAR_DISPLAY           0b00'0000'0000
+#define CMD_RETURN_HOME             0b00'0000'0010
+#define CMD_ENTRY_RIGHT_SHIFT       0b00'0000'0111
+#define CMD_ENTRY_RIGHT_NOSHIFT     0b00'0000'0110
+#define CMD_DISPLAY_CURSOR_BLINK_ON 0b00'0000'1111
+#define CMD_
+
 // bool RED_LCD_INIT( Ctrl_Type ctrl_type ) {
 
 //     // set PA8-11 to be all no pull-up, pull-down
@@ -12,6 +20,15 @@
 // bool Is_Busy() {
 
 // }
+
+// TODO
+// (1) initialize everything according to instructions for 4 bit initiation in instructions
+// (2) Write character codes to DDRAM
+// (3) Add some letters to the LCD, can do this using the CCROM (CCRAM is for programming my own letters, idrc)
+//     Note that CCROM starts from 0x10
+// (4) Experiment with moving the screen around
+// NOTE a good starting point would be to just set the cursor to be flashing and see if it shows
+
 
 void Send_Command( uint8_t cmd, uint32_t delay ) {
 
