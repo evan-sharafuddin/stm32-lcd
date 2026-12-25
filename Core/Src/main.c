@@ -19,7 +19,8 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "lcd_driver.h"
-#include "stm32f4xx_nucleo.h"
+#include "stdio.h"
+#include "string.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -123,32 +124,82 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
+
+  RED_LCD_INIT();
+
+  static const char brot1[] = "Skibidi Toilet  ";
+  static const char brot2[] = "Tung(3) Sahur   ";
+  static const char brot3[] = "Among Us :0     ";
+  static const char brot4[] = "Ohio            ";
+
+  char buffer[N_COL+1] = {0}; // add null termination just in case we use this as a string
+  
+
   while (1)
   {
-    BSP_LED_Toggle(LED2);
-    DelayUS(1000000U);
+    BSP_LED_Toggle( LED2 );
+    // brot1
+    Set_DDRAM_Address(LINE2);
+    for ( int i = 0; i < N_COL; i++ ){  
+      Write_Char( buffer[i] ? buffer[i] : ' ' );
+    }
     
-    // for ( int i = 0; i <= 255; ++i ) {
-    //   TIM2->CCR1 = i;
-    //   HAL_Delay(delay_time);
+    Set_DDRAM_Address(LINE1);
+    for ( int i = 0; i < N_COL; i++ ) {
+      Write_Char( brot1[i] ? brot1[i] : ' ' );
+    }
+    memset(buffer, 0, sizeof(buffer));
+    snprintf( buffer, sizeof(buffer), brot1 );
+    DelayUS( 1000000U ); // 1 sec pause 
+    
+    // brot2
+    Set_DDRAM_Address(LINE2);
+    for ( int i = 0; i < N_COL; i++ ){  
+      Write_Char( buffer[i] ? buffer[i] : ' ' );
+    }
+    
+    Set_DDRAM_Address(LINE1);
+    for ( int i = 0; i < N_COL; i++ ) {
+      Write_Char( brot2[i] ? brot2[i] : ' ' );
+    }
+    memset(buffer, 0, sizeof(buffer));
+    snprintf( buffer, sizeof(buffer), brot2 );
+    DelayUS( 1000000U ); // 1 sec pause
+
+    // brot3
+    Set_DDRAM_Address(LINE2);
+    for ( int i = 0; i < N_COL; i++ ){  
+      Write_Char( buffer[i] ? buffer[i] : ' ' );
+    }
+    
+    Set_DDRAM_Address(LINE1);
+    for ( int i = 0; i < N_COL; i++ ) {
+      Write_Char( brot3[i] ? brot3[i] : ' ' );
+    }
+    memset(buffer, 0, sizeof(buffer));
+    snprintf( buffer, sizeof(buffer), brot3 );
+    DelayUS( 1000000U ); // 1 sec pause
+
+    // brot4 -- note this is too long, so we will have some chars stored out of view of the screen that will never be erased
+    Set_DDRAM_Address(LINE2);
+    for ( int i = 0; i < N_COL; i++ ){  
+      Write_Char( buffer[i] ? buffer[i] : ' ' );
+    }
+    
+    Set_DDRAM_Address(LINE1);
+    for ( int i = 0; i < N_COL; i++ ) {
+      Write_Char( brot4[i] ? brot4[i] : ' ' );
+    }
+    memset(buffer, 0, sizeof(buffer));
+    snprintf( buffer, sizeof(buffer), brot4 );
+
+    DelayUS( 1000000U ); // 1 sec pause
+
+    // for ( char cc = 'A'; cc <= 'z'; cc++ ) {
+    //   Send_Command((1U << 9) | cc, 1U);
+    //   DelayUS(300000U);
     // }
-    // BSP_LED_Toggle(LED2);
-    // HAL_GPIO_TogglePin(Skibidi_GPIO_Port, Skibidi_Pin);
-    // for ( int i = 255; i >=0; --i ) {
-    //   TIM2->CCR1 = i;
-    //   HAL_Delay(delay_time);
-    // }
-    // BSP_LED_Toggle(LED2);
-    // HAL_GPIO_TogglePin(Skibidi_GPIO_Port, Skibidi_Pin);
-    // /* -- Sample board code for User push-button in interrupt mode ---- */
-    // if (BspButtonState == BUTTON_PRESSED)
-    // {
-    //   /* Update button state */
-    //   BspButtonState = BUTTON_RELEASED;
-    //   /* -- Sample board code to toggle leds ---- */
-    //   BSP_LED_Toggle(LED2);
-    //   /* ..... Perform your action ..... */
-    // }
+    
 
 
 
